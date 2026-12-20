@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* === Thèmes (générés) : html[data-palette] x .dark === */
+html[data-palette="court-night"]{--base:245 245 240;--ink:10 10 10;--muted:85 85 79;--line:217 217 209;--card:255 255 255;--cta:45 79 224;--cta-fg:255 255 255;--detail:138 106 31;--link:35 64 192;--danger:180 35 24}
+html.dark[data-palette="court-night"]{--base:10 10 10;--ink:245 245 240;--muted:163 163 156;--line:38 38 42;--card:17 17 19;--cta:45 79 224;--cta-fg:255 255 255;--detail:201 162 75;--link:124 147 255;--danger:255 107 94}
+html[data-palette="chrome"]{--base:236 238 241;--ink:11 12 14;--muted:79 85 96;--line:203 207 214;--card:248 249 250;--cta:32 35 42;--cta-fg:245 245 240;--detail:107 114 128;--link:32 35 42;--danger:180 35 24}
+html.dark[data-palette="chrome"]{--base:11 12 14;--ink:236 238 241;--muted:155 161 171;--line:42 45 51;--card:18 19 22;--cta:192 197 206;--cta-fg:10 10 10;--detail:142 149 161;--link:192 197 206;--danger:255 107 94}
+html[data-palette="royal"]{--base:255 255 255;--ink:10 16 48;--muted:75 84 120;--line:221 226 245;--card:244 246 255;--cta:45 79 224;--cta-fg:255 255 255;--detail:45 79 224;--link:35 64 192;--danger:180 35 24}
+html.dark[data-palette="royal"]{--base:6 11 31;--ink:245 247 255;--muted:159 169 204;--line:27 37 80;--card:11 18 48;--cta:71 103 255;--cta-fg:255 255 255;--detail:185 190 199;--link:143 166 255;--danger:255 107 94}
+html[data-palette="gold-rush"]{--base:247 242 228;--ink:10 10 10;--muted:92 84 64;--line:221 211 181;--card:255 252 242;--cta:10 10 10;--cta-fg:227 193 111;--detail:138 106 31;--link:122 90 18;--danger:180 35 24}
+html.dark[data-palette="gold-rush"]{--base:10 10 10;--ink:245 240 225;--muted:168 160 138;--line:43 38 24;--card:18 16 8;--cta:201 162 75;--cta-fg:10 10 10;--detail:227 193 111;--link:227 193 111;--danger:255 107 94}
+html[data-palette="clean"]{--base:255 255 255;--ink:17 18 20;--muted:90 95 104;--line:225 228 232;--card:246 247 248;--cta:17 18 20;--cta-fg:255 255 255;--detail:154 160 170;--link:17 18 20;--danger:180 35 24}
+html.dark[data-palette="clean"]{--base:17 18 20;--ink:242 243 245;--muted:154 159 168;--line:44 47 52;--card:23 24 27;--cta:242 243 245;--cta-fg:17 18 20;--detail:185 190 199;--link:213 217 224;--danger:255 107 94}
+html[data-palette="sunset"]{--base:251 244 238;--ink:18 12 8;--muted:98 83 74;--line:232 217 204;--card:255 255 255;--cta:230 74 18;--cta-fg:18 12 8;--detail:230 74 18;--link:184 58 11;--danger:180 35 24}
+html.dark[data-palette="sunset"]{--base:13 9 7;--ink:247 239 232;--muted:173 159 148;--line:46 32 25;--card:21 15 11;--cta:255 90 31;--cta-fg:10 10 10;--detail:255 138 87;--link:255 138 87;--danger:255 107 94}
+
+@layer base {
+  html { color-scheme: light; -webkit-text-size-adjust: 100%; }
+  html.dark { color-scheme: dark; }
+  body { @apply bg-base text-ink font-sans antialiased; }
+  ::selection { background: rgb(var(--cta) / .35); }
+  :focus-visible { outline: 2px solid rgb(var(--link)); outline-offset: 3px; border-radius: 2px; }
+  h1, h2, h3 { @apply font-display uppercase tracking-tight; }
+}
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-7xl px-5 md:px-8; }
+  .eyebrow { @apply text-[11px] font-semibold uppercase tracking-wider3 text-muted; }
+  .rule { @apply h-px w-full bg-line; }
+  .prose-hh { @apply max-w-3xl text-[15px] leading-relaxed text-ink/90; }
+  .prose-hh h2 { @apply mt-10 mb-3 text-2xl; }
+  .prose-hh h3 { @apply mt-6 mb-2 text-lg; }
+  .prose-hh p, .prose-hh ul, .prose-hh ol { @apply mb-4; }
+  .prose-hh ul { @apply list-disc pl-5; }
+  .prose-hh ol { @apply list-decimal pl-5; }
+  .prose-hh a { @apply text-link underline underline-offset-4; }
+}
+/* Transition douce lors d'un changement de thème (classe posée temporairement par JS) */
+html.theme-transition, html.theme-transition * {
+  transition: background-color .35s ease, color .35s ease, border-color .35s ease, fill .35s ease !important;
+}
+@keyframes marquee { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+.marquee-track { animation: marquee 40s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+  .marquee-track { animation: none; }
+}

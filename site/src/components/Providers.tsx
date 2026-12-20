@@ -1,0 +1,21 @@
+"use client";
+import { ThemeProvider } from "next-themes";
+import { useEffect, type ReactNode } from "react";
+import { CartDrawer } from "@/components/CartDrawer";
+import { CookieBanner } from "@/components/CookieBanner";
+import { Cursor } from "@/components/Cursor";
+import { ThemeSync } from "@/components/ThemeSync";
+import { useCart } from "@/lib/cart";
+
+export function Providers({ children }: { children: ReactNode }) {
+  useEffect(() => { void useCart.persist.rehydrate(); }, []);
+  return (
+    <ThemeProvider attribute="class" defaultTheme="dark" enableSystem storageKey="hh-mode" disableTransitionOnChange>
+      <ThemeSync />
+      {children}
+      <CartDrawer />
+      <CookieBanner />
+      <Cursor />
+    </ThemeProvider>
+  );
+}
