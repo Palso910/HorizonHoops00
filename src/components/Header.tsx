@@ -16,7 +16,7 @@ const NAV = [
   { href: "/account", label: "Compte" },
 ];
 
-const TICKER = ["Drop 0 · Rise Above Vol. 01", "Livraison offerte dès 90 €", "Imprimé à la commande · zéro surproduction", "Paris, France", "Retours 14 jours"];
+const TICKER = ["Drop 0 · Rise Above Vol. 01", "Livraison offerte en Europe", "Imprimé à la commande · zéro surproduction", "Chartres, France", "Retours 14 jours"];
 
 export function Header() {
   const pathname = usePathname();
@@ -56,7 +56,7 @@ export function Header() {
             <Mark className="h-8 w-8 md:h-9 md:w-9" />
             <span className="flex flex-col leading-none">
               <span className="font-display text-lg uppercase tracking-[0.14em] md:text-xl">Horizon Hoops</span>
-              <span className="mt-0.5 hidden text-[9px] font-semibold uppercase tracking-[0.34em] text-muted sm:block">Paris · Est. 2026</span>
+              <span className="mt-0.5 hidden text-[9px] font-semibold uppercase tracking-[0.34em] text-muted sm:block">Chartres · Est. 2026</span>
             </span>
           </Link>
 
@@ -96,7 +96,7 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        <p className="serif mt-8 text-2xl text-muted">Paris, au-delà du terrain.</p>
+        <p className="serif mt-8 text-2xl text-muted">Chartres, au-delà du terrain.</p>
       </Drawer>
 
       <Drawer open={themeOpen} onOpenChange={setThemeOpen} title="Apparence">

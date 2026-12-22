@@ -41,7 +41,7 @@ export const PRODUCTS: Product[] = [
       { id: "wht", label: "Blanc", hex: "#F5F5F0", images: [img("tee-white-1"), img("tee-white-2"), img("tee-white-3"), img("tee-white-4")] },
     ],
     sizes: ["S", "M", "L", "XL"],
-    details: ["Impression poitrine gauche + dos", "Coupe unisexe, légèrement ajustée", "Imprimé à la demande à Paris et en Europe"],
+    details: ["Impression poitrine gauche + dos", "Coupe unisexe, légèrement ajustée", "Imprimé à la demande en Europe"],
     material: "Blanc : 100 % coton peigné et filé en anneau. Noir chiné : mélange coton/polyester. Toucher doux, tombé léger.",
     care: ["Lavage à 30 °C, du côté de l'impression à l'envers", "Pas de sèche-linge, pas de javel", "Repassage à l'envers, sans toucher le motif"],
     sizeGuide: {
@@ -73,7 +73,7 @@ export const PRODUCTS: Product[] = [
     slug: "carry-the-game-tote",
     code: "BAG",
     name: "Sac Carry the Game",
-    tagline: "HH / Paris / 01",
+    tagline: "HH / Chartres / 01",
     category: "sacs",
     priceCents: 2000,
     description:

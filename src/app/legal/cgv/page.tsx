@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/LegalPage";
 import { LEGAL, SHIPPING, SITE } from "@/lib/site";
-import { eur } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Conditions générales de vente", alternates: { canonical: "/legal/cgv" } };
 
@@ -13,7 +12,7 @@ export default function Page() {
       <h2>2. Produits</h2>
       <p>Les produits sont ceux présentés sur le site au moment de la commande. Chaque article est imprimé à la demande : de légères variations de teinte ou de placement d&apos;impression (quelques millimètres) sont normales. Les photos sont des simulations (mockups).</p>
       <h2>3. Prix</h2>
-      <p>Les prix sont indiqués en euros, toutes taxes comprises. {LEGAL.vatMention}. Les frais de livraison sont ajoutés avant le paiement : {eur(SHIPPING.standardCents)}, offerts à partir de {eur(SHIPPING.freeFromCents)} d&apos;achats.</p>
+      <p>Les prix sont indiqués en euros, toutes taxes comprises. {LEGAL.vatMention}. La livraison est offerte en Europe.</p>
       <h2>4. Commande</h2>
       <p>La commande est définitive après validation du paiement. Un email de confirmation est envoyé. {SITE.name} peut refuser ou annuler une commande en cas d&apos;erreur manifeste de prix, de problème de paiement ou d&apos;adresse invalide ; le client est alors intégralement remboursé.</p>
       <h2>5. Paiement</h2>

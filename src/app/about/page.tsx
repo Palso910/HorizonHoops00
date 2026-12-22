@@ -2,19 +2,20 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { CourtLines } from "@/components/CourtLines";
+import { Lookbook } from "@/components/Lookbook";
 import { FadeIn } from "@/components/Reveal";
 import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
   title: "À propos",
-  description: "Horizon Hoops : marque de streetwear indépendante née à Paris, inspirée de la culture basket.",
+  description: "Horizon Hoops : marque de streetwear indépendante née à Chartres, inspirée de la culture basket parisienne.",
   alternates: { canonical: "/about" },
 };
 
 const VALUES = [
   { n: "01", t: "Progression", d: "On ne naît pas bon. On le devient, une répétition après l'autre." },
   { n: "02", t: "Sobriété", d: "Un repère discret, un seul emplacement. Le vêtement parle avant la marque." },
-  { n: "03", t: "Indépendance", d: "Pas d'investisseurs, pas de recette. Une marque faite à la main, à Paris." },
+  { n: "03", t: "Indépendance", d: "Pas d'investisseurs, pas de recette. Une marque faite à la main, à Chartres." },
 ];
 
 export default function About() {
@@ -25,7 +26,7 @@ export default function About() {
         <div className="wrap relative py-10 md:py-16">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4 text-[10px] font-semibold uppercase tracking-[0.24em] text-muted">
             <span>La maison</span>
-            <span>Paris · France</span>
+            <span>Chartres · France</span>
             <span>Depuis 2026</span>
           </div>
           <h1 className="mt-8 text-[15vw] leading-[0.78] md:text-[9.5vw]">
@@ -36,7 +37,7 @@ export default function About() {
           <div className="mt-8 grid gap-6 border-t border-ink/20 pt-5 md:grid-cols-[1fr_1fr] md:items-end">
             <p className="serif max-w-[16ch] text-3xl leading-[0.95] md:text-4xl">Rise above.</p>
             <p className="max-w-md text-sm leading-relaxed text-muted md:justify-self-end">
-              Horizon Hoops est une marque de streetwear indépendante, née à Paris et inspirée de la culture basket.
+              Horizon Hoops est une marque de streetwear indépendante, née à Chartres et inspirée de la culture basket parisienne.
             </p>
           </div>
         </div>
@@ -48,7 +49,7 @@ export default function About() {
           <p className="serif mt-5 text-4xl leading-[0.95]">Pas du merch.<br />Une maison.</p>
         </div>
         <FadeIn className="space-y-5 text-[15px] leading-relaxed">
-          <p>Horizon Hoops est née à Paris, sur les terrains, dans les salles vides, entre deux cours. Une marque construite sur ce que le basket enseigne : l&apos;ambition, la progression, le dépassement de soi.</p>
+          <p>Horizon Hoops est née à Chartres, entre un carnet de dessin et les terrains de basket parisiens. Une marque construite sur ce que le basket enseigne : l&apos;ambition, la progression, le dépassement de soi.</p>
           <p>Le nom dit tout. L&apos;horizon, c&apos;est la ligne qu&apos;on cherche à franchir. Les hoops, c&apos;est le chemin pour y arriver. Le symbole reprend les deux : un cercle, un arc, une ligne d&apos;horizon et un point orange, le tir qui s&apos;arme.</p>
           <p>Chaque pièce porte un repère discret et un tracé de terrain. Pas de logo partout. Juste ce qu&apos;il faut, là où il faut.</p>
         </FadeIn>
@@ -86,10 +87,10 @@ export default function About() {
           <p className="eyebrow">03 / Le Drop 0</p>
           <h2 className="mt-4 text-5xl leading-[0.9] md:text-7xl">Rise Above<br /><span className="serif normal-case text-detail">Vol. 01</span></h2>
           <p className="mt-6 text-sm leading-relaxed text-muted">
-            Le premier drop réunit un t-shirt, un hoodie zippé et un sac à cordon. Trois pièces imprimées à la demande, après ta commande : on ne fabrique que ce qui est acheté.
+            Le premier drop réunit un t-shirt, un hoodie zippé et un sac à cordon. Trois pièces fabriquées à la demande, après ta commande, dans nos ateliers partenaires en Europe (Espagne, Lettonie, Royaume-Uni) ou en Amérique du Nord selon ta localisation : on ne fabrique que ce qui est acheté.
           </p>
           <dl className="mt-8 grid grid-cols-2 gap-px bg-line">
-            {[["Pièces", "03"], ["Production", "À la commande"], ["Hébergement", "Vercel"], ["Basée à", "Paris, FR"]].map(([k, v]) => (
+            {[["Pièces", "03"], ["Production", "À la demande"], ["Hébergement", "Vercel"], ["Basée à", "Chartres, FR"]].map(([k, v]) => (
               <div key={k} className="bg-base p-4">
                 <dt className="text-[9px] font-semibold uppercase tracking-[0.2em] text-muted">{k}</dt>
                 <dd className="mt-1 text-sm font-semibold">{v}</dd>
@@ -102,6 +103,8 @@ export default function About() {
           </div>
         </div>
       </section>
+
+      <Lookbook variant="full" />
 
       <section className="border-t border-line">
         <div className="wrap flex flex-col items-start justify-between gap-6 py-14 md:flex-row md:items-end">

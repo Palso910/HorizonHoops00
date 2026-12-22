@@ -42,7 +42,7 @@ export default function Shop() {
             <div className="flex flex-wrap gap-x-6 gap-y-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-muted">
               <span>Imprimé à la commande</span>
               <span>Livraison Europe</span>
-              <span>Paris</span>
+              <span>Chartres</span>
             </div>
           </div>
         </div>
@@ -75,7 +75,7 @@ export default function Shop() {
 
       <Marquee
         className="bg-ink text-base"
-        items={["Beyond the Court", "Rise Above", "Paris", "Drop 0", "Imprimé à la commande"]}
+        items={["Beyond the Court", "Rise Above", "Chartres", "Drop 0", "Imprimé à la commande"]}
         reverse
       />
 

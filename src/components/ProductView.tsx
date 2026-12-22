@@ -8,11 +8,10 @@ import { Button } from "@/components/ui/button";
 import { WishlistButton } from "@/components/WishlistButton";
 import { useCart } from "@/lib/cart";
 import { variantSku, type Product, type Size } from "@/lib/catalog";
-import { SHIPPING } from "@/lib/site";
 import { cn, eur } from "@/lib/utils";
 
 const BENEFITS = [
-  { Icon: Truck, t: "Livraison Europe", d: `Offerte dès ${eur(SHIPPING.freeFromCents)}` },
+  { Icon: Truck, t: "Livraison offerte", d: "En Europe, sans minimum" },
   { Icon: RefreshCcw, t: "Retours 14 jours", d: "Après réception" },
   { Icon: ShieldCheck, t: "Paiement sécurisé", d: "Stripe · sans compte" },
   { Icon: Package, t: "Fait à la commande", d: "Zéro surproduction" },
@@ -141,7 +140,7 @@ export function ProductView({ product }: { product: Product }) {
               <AccordionTrigger>Livraison &amp; retours</AccordionTrigger>
               <AccordionContent>
                 <p>Chaque pièce est imprimée à la demande, juste après ta commande : pas de surproduction. Compte 2 à 7 jours ouvrés de fabrication, puis 3 à 6 jours de livraison en Europe (estimation).</p>
-                <p className="mt-3">Livraison {eur(SHIPPING.standardCents)}, offerte dès {eur(SHIPPING.freeFromCents)}. Retours possibles sous 14 jours après réception (voir les <a href="/legal/cgv" className="underline underline-offset-4">CGV</a>).</p>
+                <p className="mt-3">Livraison offerte en Europe. Retours possibles sous 14 jours après réception (voir les <a href="/legal/cgv" className="underline underline-offset-4">CGV</a>).</p>
               </AccordionContent>
             </AccordionItem>
           </Accordion>

@@ -3,16 +3,16 @@ export const SITE = {
   tagline: "Beyond the Court",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   description:
-    "Streetwear premium indépendant né à Paris. Inspiré du basket : ambition, progression, dépassement de soi.",
+    "Streetwear indépendant dessiné à Chartres, inspiré du basket parisien. Fabriqué à la demande en Europe. Livraison offerte.",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "contact@exemple.fr",
   instagram: "https://instagram.com/horizonhoops",
   tiktok: "https://tiktok.com/@horizonhoops",
 } as const;
 
-/** Livraison : à ajuster après avoir vérifié le coût réel Printful (voir guide prix). */
+/** Livraison : offerte en Europe. Le coût d'expédition est absorbé dans le prix produit. */
 export const SHIPPING = {
-  standardCents: 490,
-  freeFromCents: 9000,
+  standardCents: 0,
+  freeFromCents: 0,
   countries: ["FR", "BE", "LU", "DE", "ES", "IT", "NL", "PT", "IE", "AT"],
 } as const;
 

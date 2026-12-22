@@ -3,15 +3,16 @@ import type { Session } from "@supabase/supabase-js";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { AuthForm } from "@/components/AuthForm";
+import { ClubPanel } from "@/components/ClubPanel";
 import { ThemePanel } from "@/components/ThemePanel";
 import { Button } from "@/components/ui/button";
 import { getProduct } from "@/lib/catalog";
 import { getSupabase } from "@/lib/supabase/client";
 import { cn, eur } from "@/lib/utils";
 
-type Tab = "orders" | "profile" | "addresses" | "wishlist" | "prefs" | "data";
+type Tab = "orders" | "club" | "profile" | "addresses" | "wishlist" | "prefs" | "data";
 const TABS: { id: Tab; label: string }[] = [
-  { id: "orders", label: "Commandes" }, { id: "profile", label: "Profil" }, { id: "addresses", label: "Adresses" },
+  { id: "orders", label: "Commandes" }, { id: "club", label: "Horizon Club" }, { id: "profile", label: "Profil" }, { id: "addresses", label: "Adresses" },
   { id: "wishlist", label: "Favoris" }, { id: "prefs", label: "Apparence" }, { id: "data", label: "Données" },
 ];
 const STATUS: Record<string, string> = { paid: "Payée", in_production: "En production", shipped: "Expédiée", delivered: "Livrée", canceled: "Annulée", failed: "À vérifier" };
@@ -50,6 +51,7 @@ export function AccountClient() {
       </div>
       <div role="tabpanel" className="py-10">
         {tab === "orders" && <Orders />}
+        {tab === "club" && <ClubPanel />}
         {tab === "profile" && <Profile session={session} />}
         {tab === "addresses" && <Addresses session={session} />}
         {tab === "wishlist" && <Wishlist />}

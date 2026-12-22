@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 
-const DEFAULT = ["Rise Above", "Beyond the Court", "Court to Street", "Carry the Game", "Built for what's next", "Paris · Vol. 01"];
+const DEFAULT = ["Rise Above", "Beyond the Court", "Court to Street", "Carry the Game", "Built for what's next", "Chartres · Vol. 01"];
 
 export function Marquee({
   items = DEFAULT,

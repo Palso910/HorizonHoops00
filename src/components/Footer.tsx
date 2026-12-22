@@ -12,7 +12,7 @@ export function Footer() {
         <div>
           <div className="flex items-center gap-3">
             <Mark className="h-10 w-10" />
-            <span className="text-[10px] font-semibold uppercase tracking-[0.32em] text-muted">Paris · France</span>
+            <span className="text-[10px] font-semibold uppercase tracking-[0.32em] text-muted">Chartres · France</span>
           </div>
           <p className="display mt-6 text-[17vw] leading-[0.78] sm:text-[13vw] lg:text-[8.5vw]">
             Horizon
@@ -55,9 +55,9 @@ export function Footer() {
 
       <div className="border-t border-line">
         <div className="wrap flex flex-col gap-2 py-5 text-[10px] uppercase tracking-[0.2em] text-muted md:flex-row md:items-center md:justify-between">
-          <span>© {new Date().getFullYear()} Horizon Hoops — Paris</span>
+          <span>© {new Date().getFullYear()} Horizon Hoops — Chartres</span>
           <span>{LEGAL.vatMention}</span>
-          <span>Conçu à Paris · Imprimé à la commande</span>
+          <span>Conçu à Chartres · Imprimé à la demande en Europe</span>
         </div>
       </div>
     </footer>
