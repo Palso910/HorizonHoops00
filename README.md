@@ -34,6 +34,7 @@ Sans Supabase/Stripe configurés, le site s'affiche : home, shop, fiches produit
 | [`docs/01-ASSETS-A-FOURNIR.md`](docs/01-ASSETS-A-FOURNIR.md) | Liste complète des assets à fournir (images, designs, logos, éléments custom) |
 | [`docs/02-ARCHITECTURE.md`](docs/02-ARCHITECTURE.md) | Architecture, routes, design system, sécurité, décisions |
 | [`docs/03-DEPLOIEMENT-VERCEL.md`](docs/03-DEPLOIEMENT-VERCEL.md) | Déploiement Vercel et branchement Stripe / Supabase / Printful |
+| [`docs/04-BRANCHEMENT-COMPTES.md`](docs/04-BRANCHEMENT-COMPTES.md) | Pas-à-pas comptes et clés en mode test |
 
 ---
 

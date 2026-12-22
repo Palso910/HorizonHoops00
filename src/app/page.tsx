@@ -83,7 +83,7 @@ export default function Home() {
               <div className="absolute -right-2 top-4 hidden h-24 w-24 items-center justify-center rounded-full border border-ink/25 bg-base/80 text-center backdrop-blur md:flex">
                 <span className="text-[9px] font-semibold uppercase leading-tight tracking-[0.18em]">Drop<br />0<br /><span className="text-detail">Chartres</span></span>
               </div>
-              <p className="absolute -right-7 bottom-24 hidden text-[9px] uppercase tracking-[0.3em] text-muted [writing-mode:vertical-rl] lg:block">48.8566° N · 2.3522° E</p>
+              <p className="absolute -right-7 bottom-24 hidden text-[9px] uppercase tracking-[0.3em] text-muted [writing-mode:vertical-rl] lg:block">48.4469° N · 1.4894° E</p>
             </div>
           </div>
 
