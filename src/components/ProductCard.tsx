@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { useCart } from "@/lib/cart";
+import { useClub } from "@/lib/club-store";
 import { variantSku, type Product, type Size } from "@/lib/catalog";
 import { eur } from "@/lib/utils";
 
@@ -14,6 +15,7 @@ export function ProductCard({ product, priority = false, index }: { product: Pro
 
   function quickAdd(size: Size) {
     add({ sku: variantSku(product, color, size), slug: product.slug, name: product.name, color: color.label, size, priceCents: product.priceCents, image: color.images[0] });
+    useClub.getState().grant("cart");
   }
 
   return (

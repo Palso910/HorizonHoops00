@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { useClub } from "@/lib/club-store";
 
 export function Newsletter() {
   const [email, setEmail] = useState("");
@@ -17,6 +18,7 @@ export function Newsletter() {
       body: JSON.stringify({ email, consent, company }),
     });
     setState(res.ok ? "ok" : "error");
+    if (res.ok) useClub.getState().grant("newsletter");
   }
 
   if (state === "ok") return <p className="text-sm">C&apos;est noté. Tu seras prévenu avant tout le monde.</p>;

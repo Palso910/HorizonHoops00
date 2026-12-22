@@ -56,3 +56,16 @@ export function applyTexture(id: TexturePackId) {
   document.documentElement.dataset.texture = id;
   try { localStorage.setItem("hh-texture", id); } catch {}
 }
+
+export type CursorId = "neon" | "chrome" | "pixel";
+
+export const CURSORS: { id: CursorId; name: string; unlock: string; requires: TexturePackId | null; file: string }[] = [
+  { id: "neon", name: "Neon Court", unlock: "Par défaut", requires: null, file: "/cursors/neon.svg" },
+  { id: "chrome", name: "Chrome Hoop", unlock: "Achat du T-shirt", requires: "beton-brut", file: "/cursors/chrome.svg" },
+  { id: "pixel", name: "Pixel Bench", unlock: "Achat du Sac", requires: "horizon-94", file: "/cursors/pixel.svg" },
+];
+
+export function applyCursor(id: CursorId) {
+  document.documentElement.dataset.cursor = id;
+  try { localStorage.setItem("hh-cursor", id); } catch {}
+}

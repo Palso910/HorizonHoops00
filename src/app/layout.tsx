@@ -25,7 +25,7 @@ export const viewport: Viewport = {
 };
 
 // Applique la palette, l'accent et la texture enregistrés AVANT le premier affichage (évite le flash).
-const noFlash = `try{var d=document.documentElement,p=localStorage.getItem('hh-palette');if(p)d.dataset.palette=p;var a=localStorage.getItem('hh-accent');if(a){var s=JSON.parse(a);d.style.setProperty('--cta',s.rgb);d.style.setProperty('--cta-fg',s.fg)}var t=localStorage.getItem('hh-texture');if(t)d.dataset.texture=t}catch(e){}`;
+const noFlash = `try{var d=document.documentElement,p=localStorage.getItem('hh-palette');if(p)d.dataset.palette=p;var a=localStorage.getItem('hh-accent');if(a){var s=JSON.parse(a);d.style.setProperty('--cta',s.rgb);d.style.setProperty('--cta-fg',s.fg)}var t=localStorage.getItem('hh-texture');if(t)d.dataset.texture=t;var c=localStorage.getItem('hh-cursor');if(c)d.dataset.cursor=c}catch(e){}`;
 
 // Préloader : une seule fois par session, décidé avant le premier paint.
 const introScript = `try{if(!sessionStorage.getItem('hh-intro')){document.documentElement.setAttribute('data-intro','play');sessionStorage.setItem('hh-intro','1')}}catch(e){}`;

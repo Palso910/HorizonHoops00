@@ -2,6 +2,7 @@
 import { Heart } from "lucide-react";
 import { useEffect, useState } from "react";
 import { getSupabase } from "@/lib/supabase/client";
+import { useClub } from "@/lib/club-store";
 import { cn } from "@/lib/utils";
 
 const KEY = "hh-wishlist";
@@ -21,6 +22,7 @@ export function WishlistButton({ slug, className }: { slug: string; className?: 
   async function toggle() {
     const next = !on;
     setOn(next);
+    if (next) useClub.getState().grant("wishlist");
     const list = read().filter((s) => s !== slug);
     try { localStorage.setItem(KEY, JSON.stringify(next ? [...list, slug] : list)); } catch {}
     const sb = getSupabase();

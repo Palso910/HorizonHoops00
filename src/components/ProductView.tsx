@@ -7,6 +7,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Button } from "@/components/ui/button";
 import { WishlistButton } from "@/components/WishlistButton";
 import { useCart } from "@/lib/cart";
+import { useClub } from "@/lib/club-store";
 import { variantSku, type Product, type Size } from "@/lib/catalog";
 import { cn, eur } from "@/lib/utils";
 
@@ -29,6 +30,7 @@ export function ProductView({ product }: { product: Product }) {
   function addToCart() {
     if (!size) { setHint(true); return; }
     add({ sku: variantSku(product, color, size), slug: product.slug, name: product.name, color: color.label, size, priceCents: product.priceCents, image: color.images[0] });
+    useClub.getState().grant("cart");
   }
 
   return (

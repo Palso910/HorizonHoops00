@@ -155,6 +155,15 @@ html.theme-transition, html.theme-transition * {
   transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease, fill 0.35s ease !important;
 }
 
+/* ---------- curseurs du Horizon Club ---------- */
+html[data-cursor="neon"] { --cursor: url("/cursors/neon.svg") 4 2, auto; --cursor-hover: url("/cursors/neon-hover.svg") 4 2, pointer; }
+html[data-cursor="chrome"] { --cursor: url("/cursors/chrome.svg") 4 2, auto; --cursor-hover: url("/cursors/chrome-hover.svg") 4 2, pointer; }
+html[data-cursor="pixel"] { --cursor: url("/cursors/pixel.svg") 4 2, auto; --cursor-hover: url("/cursors/pixel-hover.svg") 4 2, pointer; }
+html[data-cursor] body { cursor: var(--cursor); }
+html[data-cursor] a, html[data-cursor] button, html[data-cursor] [role="button"],
+html[data-cursor] input, html[data-cursor] select, html[data-cursor] textarea,
+html[data-cursor] label, html[data-cursor] summary { cursor: var(--cursor-hover); }
+
 /* ---------- préloader ---------- */
 .intro { display: none; }
 html[data-intro="play"] .intro {

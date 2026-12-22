@@ -3,25 +3,38 @@ import { useEffect, useState } from "react";
 import { Check, Lock } from "lucide-react";
 import { Mark } from "@/components/Mark";
 import {
-  applyTexture, BADGES, badgeForOrders, nextBadge, packsForPurchases, TEXTURE_PACKS,
-  type TexturePackId,
+  applyCursor, applyTexture, BADGES, badgeForOrders, CURSORS, nextBadge, packsForPurchases, TEXTURE_PACKS,
+  type CursorId, type TexturePackId,
 } from "@/lib/club";
 import { getSupabase } from "@/lib/supabase/client";
+import { useClub } from "@/lib/club-store";
 import { cn } from "@/lib/utils";
 
 interface OrderRow { order_items: { sku: string }[] }
 
-const slugFromSku = (sku: string) =>
+const slugFromSku = (sku: string): string =>
   sku.startsWith("HH-TEE") ? "rise-above-tee" : sku.startsWith("HH-HOD") ? "beyond-the-court-hoodie" : sku.startsWith("HH-BAG") ? "carry-the-game-tote" : "";
 
 export function ClubPanel() {
   const [orders, setOrders] = useState<OrderRow[] | null>(null);
   const [active, setActive] = useState<TexturePackId>("noir-minuit");
+  const [cursor, setCursor] = useState<CursorId>("neon");
 
   useEffect(() => {
-    try { const t = localStorage.getItem("hh-texture") as TexturePackId | null; if (t) setActive(t); } catch {}
+    try {
+      const t = localStorage.getItem("hh-texture") as TexturePackId | null; if (t) setActive(t);
+      const c = localStorage.getItem("hh-cursor") as CursorId | null; if (c) setCursor(c);
+    } catch {}
     void getSupabase()?.from("orders").select("order_items(sku)").order("created_at", { ascending: false })
-      .then(({ data }) => setOrders((data as OrderRow[] | null) ?? []));
+      .then(({ data }) => {
+        const rows = (data as OrderRow[] | null) ?? [];
+        setOrders(rows);
+        useClub.getState().grant("account");
+        if (rows.length > 0) useClub.getState().grant("order");
+        const slugs = rows.flatMap((o) => o.order_items.map((i) => slugFromSku(i.sku)));
+        const fullDrop: string[] = ["rise-above-tee", "beyond-the-court-hoodie", "carry-the-game-tote"];
+        if (fullDrop.every((s) => slugs.includes(s))) useClub.getState().grant("fullDrop");
+      });
   }, []);
 
   if (!orders) return <p className="text-sm text-muted">Chargement du club…</p>;
@@ -103,6 +116,28 @@ export function ClubPanel() {
               );
             })}
           </ul>
+        </div>
+      </div>
+
+      <div>
+        <p className="eyebrow">Curseurs</p>
+        <p className="mt-2 max-w-xl text-xs leading-relaxed text-muted">Le curseur suit ton niveau. Survole une option pour l&apos;aperçu, clique pour l&apos;appliquer.</p>
+        <div className="mt-4 grid gap-2 sm:grid-cols-3">
+          {CURSORS.map((c) => {
+            const open = !c.requires || unlocked.includes(c.requires);
+            return (
+              <button
+                key={c.id}
+                disabled={!open}
+                onClick={() => { applyCursor(c.id); setCursor(c.id); }}
+                style={{ cursor: open ? `url("${c.file}") 4 2, pointer` : "not-allowed" }}
+                className={cn("flex flex-col items-start gap-1 border p-4 text-left transition-colors", cursor === c.id ? "border-ink" : "border-line", open ? "hover:border-detail" : "opacity-50")}
+              >
+                <span className="font-display text-xl uppercase leading-none">{c.name}</span>
+                <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-muted">{open ? (cursor === c.id ? "Actif" : "Appliquer") : c.unlock}</span>
+              </button>
+            );
+          })}
         </div>
       </div>
 

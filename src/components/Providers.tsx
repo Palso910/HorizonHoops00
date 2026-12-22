@@ -2,6 +2,7 @@
 import { ThemeProvider } from "next-themes";
 import { useEffect, type ReactNode } from "react";
 import { CartDrawer } from "@/components/CartDrawer";
+import { ClubToast } from "@/components/ClubToast";
 import { CookieBanner } from "@/components/CookieBanner";
 import { Cursor } from "@/components/Cursor";
 import { ScrollProgress } from "@/components/ScrollProgress";
@@ -16,6 +17,7 @@ export function Providers({ children }: { children: ReactNode }) {
       <ScrollProgress />
       {children}
       <CartDrawer />
+      <ClubToast />
       <CookieBanner />
       <Cursor />
     </ThemeProvider>
