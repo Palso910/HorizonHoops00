@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import type Stripe from "stripe";
-import { getVariant } from "@/lib/catalog";
+import { getVariant, PRINTFUL_SYNC_IDS } from "@/lib/catalog";
 import { createPrintfulOrder, type PrintfulRecipient } from "@/lib/printful";
 import { getStripe } from "@/lib/stripe";
 import { getAdmin } from "@/lib/supabase/admin";
@@ -108,7 +108,7 @@ async function fulfill(sessionId: string) {
     const { data: rows, error } = await admin.from("variants").select("sku, printful_sync_variant_id").in("sku", variants.map((c) => c.sku));
     if (error) throw error;
     const items = variants.map((c) => {
-      const id = rows?.find((r) => r.sku === c.sku)?.printful_sync_variant_id;
+      const id = rows?.find((r) => r.sku === c.sku)?.printful_sync_variant_id ?? PRINTFUL_SYNC_IDS[c.sku];
       if (!id) throw new Error(`printful_sync_variant_id manquant pour ${c.sku}`);
       return { sync_variant_id: Number(id), quantity: c.qty };
     });

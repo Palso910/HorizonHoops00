@@ -107,3 +107,16 @@ export function allVariants(): Variant[] {
 }
 
 export const getVariant = (sku: string) => allVariants().find((v) => v.sku === sku);
+
+/**
+ * IDs de variantes Printful (boutique 19219430).
+ * Filet de sécurité : la table Supabase `variants` reste la source de vérité,
+ * mais une commande peut être honorée même si elle n'est pas encore renseignée.
+ */
+export const PRINTFUL_SYNC_IDS: Record<string, number> = {
+  "HH-TEE-BLK-S": 5736645917, "HH-TEE-BLK-M": 5736645918, "HH-TEE-BLK-L": 5736645919, "HH-TEE-BLK-XL": 5736645920,
+  "HH-TEE-WHT-S": 5736650374, "HH-TEE-WHT-M": 5736650375, "HH-TEE-WHT-L": 5736650376, "HH-TEE-WHT-XL": 5736650377,
+  "HH-HOD-BLK-S": 5736642235, "HH-HOD-BLK-M": 5736642237, "HH-HOD-BLK-L": 5736642238, "HH-HOD-BLK-XL": 5736642240,
+  "HH-HOD-GRY-S": 5736641901, "HH-HOD-GRY-M": 5736641902, "HH-HOD-GRY-L": 5736641903, "HH-HOD-GRY-XL": 5736641904,
+  "HH-BAG-BLK-UNI": 5736632562, "HH-BAG-WHT-UNI": 5736637157,
+};
