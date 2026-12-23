@@ -171,3 +171,8 @@ insert into public.variants (sku, product_slug, color, size) values
   ('HH-BAG-BLK-UNI', 'carry-the-game-tote', 'Noir', 'UNI'),
   ('HH-BAG-WHT-UNI', 'carry-the-game-tote', 'Blanc cassÃ©', 'UNI')
 on conflict (sku) do nothing;
+
+-- Suivi public : référence courte des commandes
+alter table public.orders add column if not exists public_ref text generated always as (left(id::text, 8)) stored;
+create index if not exists orders_public_ref_idx on public.orders (public_ref);
+

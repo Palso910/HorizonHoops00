@@ -34,6 +34,7 @@ export function Footer() {
             <p className="eyebrow">La maison</p>
             <Link className={a} href="/about">À propos</Link><br />
             <Link className={a} href="/account">Mon compte</Link><br />
+            <Link className={a} href="/suivi">Suivre ma commande</Link><br />
             <a className={a} href={SITE.instagram} rel="noopener noreferrer" target="_blank">Instagram</a><br />
             <a className={a} href={SITE.tiktok} rel="noopener noreferrer" target="_blank">TikTok</a><br />
             <a className={a} href={`mailto:${SITE.email}`}>Contact</a>

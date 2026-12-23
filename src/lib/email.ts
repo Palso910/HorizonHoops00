@@ -60,6 +60,7 @@ function orderParams(input: { name?: string | null; email?: string | null; order
     shipping_country: a?.country ?? "",
     shop_url: `${site}/shop`,
     account_url: `${site}/account`,
+    track_url: `${site}/suivi`,
     site_url: site,
   };
 }
