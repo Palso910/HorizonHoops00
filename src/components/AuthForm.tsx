@@ -13,6 +13,7 @@ export function AuthForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
+  const [code, setCode] = useState("");
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -30,8 +31,13 @@ export function AuthForm() {
       ({ error } = await sb.auth.signUp({ email, password, options: { emailRedirectTo: `${origin}/account`, data: { full_name: name } } }));
       ok = "Compte créé. Vérifie ta boîte mail pour confirmer ton adresse.";
     } else if (mode === "magic") {
-      ({ error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: `${origin}/account` } }));
-      ok = "Lien envoyé. Ouvre-le depuis ta boîte mail.";
+      if (code.trim().length === 6) {
+        ({ error } = await sb.auth.verifyOtp({ email, token: code.trim(), type: "email" }));
+        ok = "Code validé. Tu es connecté.";
+      } else {
+        ({ error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: `${origin}/account` } }));
+        ok = "Lien et code envoyés. Ouvre le lien, ou saisis le code à 6 chiffres reçu par email.";
+      }
     } else {
       ({ error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: `${origin}/account/reset` }));
       ok = "Si ce compte existe, un email de réinitialisation vient d'être envoyé.";
@@ -53,8 +59,14 @@ export function AuthForm() {
         {(mode === "signin" || mode === "signup") && (
           <input className={field} type="password" required minLength={8} placeholder="Mot de passe (8 caractères min.)" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete={mode === "signin" ? "current-password" : "new-password"} aria-label="Mot de passe" />
         )}
+        {mode === "magic" && (
+          <div>
+            <input className={field} inputMode="numeric" autoComplete="one-time-code" maxLength={6} placeholder="Code à 6 chiffres (optionnel)" value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))} aria-label="Code à 6 chiffres" />
+            <p className="mt-2 text-xs text-muted">Laisse vide pour recevoir un lien, ou colle le code reçu par email.</p>
+          </div>
+        )}
         {msg && <p role="status" className={msg.ok ? "text-sm" : "text-sm text-danger"}>{msg.text}</p>}
-        <Button type="submit" size="lg" className="w-full" disabled={busy}>{busy ? "…" : TITLES[mode]}</Button>
+        <Button type="submit" size="lg" className="w-full" disabled={busy}>{busy ? "…" : mode === "magic" && code.length === 6 ? "Valider le code" : TITLES[mode]}</Button>
       </form>
       {mode !== "reset" && <Button variant="outline" size="lg" className="mt-3 w-full" onClick={google}>Continuer avec Google</Button>}
       <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-xs">
