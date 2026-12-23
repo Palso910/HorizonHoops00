@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import type Stripe from "stripe";
 import { getVariant, PRINTFUL_SYNC_IDS } from "@/lib/catalog";
-import { sendOrderReceipt } from "@/lib/email";
+import { sendAdminOrder, sendOrderReceipt } from "@/lib/email";
 import { createPrintfulOrder, type PrintfulRecipient } from "@/lib/printful";
 import { getStripe } from "@/lib/stripe";
 import { getAdmin } from "@/lib/supabase/admin";
@@ -100,17 +100,16 @@ async function fulfill(sessionId: string) {
         }))
       );
       // Reçu envoyé une seule fois (branche de création). Une erreur d'email ne bloque pas la commande.
-      try {
-        await sendOrderReceipt({
-          email,
-          name: session.customer_details?.name,
-          orderId: created.id,
-          amountCents: session.amount_total ?? 0,
-          items: variants.map(({ qty, v }) => ({ name: `${v!.product.name} · ${v!.color.label}${v!.size !== "UNI" ? ` · ${v!.size}` : ""}`, qty })),
-        });
-      } catch (e) {
-        console.error("[receipt]", e);
-      }
+      const mailInput = {
+        email,
+        name: session.customer_details?.name,
+        orderId: created.id,
+        amountCents: session.amount_total ?? 0,
+        items: variants.map(({ qty, v }) => ({ name: `${v!.product.name} · ${v!.color.label}${v!.size !== "UNI" ? ` · ${v!.size}` : ""}`, qty })),
+        shipping: ship,
+      };
+      try { await sendOrderReceipt(mailInput); } catch (e) { console.error("[receipt]", e); }
+      try { await sendAdminOrder(mailInput); } catch (e) { console.error("[admin order mail]", e); }
     }
   }
   if (!order) throw new Error("Commande introuvable après insertion.");
